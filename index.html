@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fan Allegiance Switch – Registration Form</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: Bebas Neue for display, Inter for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- jsPDF for PDF download -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- ===== DARK MODE TOGGLE ===== -->
+  <button class="dark-toggle" id="darkToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <span class="toggle-icon">🌙</span>
+  </button>
+
+  <!-- ===== PAGE WRAPPER ===== -->
+  <div class="page-bg">
+
+    <!-- Decorative pitch lines -->
+    <div class="pitch-lines" aria-hidden="true">
+      <div class="line line-1"></div>
+      <div class="line line-2"></div>
+      <div class="circle-center"></div>
+    </div>
+
+    <!-- ===== CARD ===== -->
+    <main class="card" id="formCard">
+
+      <!-- --- Card header --- -->
+      <header class="card-header">
+        <!-- Argentina crest (LEFT) -->
+        <div class="crest crest-left" aria-label="Argentina">
+          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Argentina crest">
+            <circle cx="40" cy="40" r="38" fill="#74ACDF" stroke="#fff" stroke-width="4"/>
+            <rect x="2" y="28" width="76" height="24" fill="#fff"/>
+            <!-- Sun of May -->
+            <circle cx="40" cy="40" r="8" fill="#F6B40E"/>
+            <g stroke="#F6B40E" stroke-width="2">
+              <line x1="40" y1="26" x2="40" y2="18"/>
+              <line x1="40" y1="54" x2="40" y2="62"/>
+              <line x1="26" y1="40" x2="18" y2="40"/>
+              <line x1="54" y1="40" x2="62" y2="40"/>
+              <line x1="30" y1="30" x2="24" y2="24"/>
+              <line x1="50" y1="50" x2="56" y2="56"/>
+              <line x1="50" y1="30" x2="56" y2="24"/>
+              <line x1="30" y1="50" x2="24" y2="56"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Title block -->
+        <div class="title-block">
+          <p class="eyebrow">OFFICIAL DOCUMENT</p>
+          <h1 class="main-title">REGISTRATION<br/>FORM</h1>
+          <p class="subtitle">I'm Switching<br/>
+            <span class="from-team">Argentina Fan</span>
+            <span class="arrow-sep">→</span>
+            <span class="to-team">Brazil Fan</span>
+          </p>
+        </div>
+
+        <!-- Brazil crest (RIGHT) -->
+        <div class="crest crest-right" aria-label="Brazil">
+          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Brazil crest">
+            <circle cx="40" cy="40" r="38" fill="#009C3B" stroke="#FEDF00" stroke-width="4"/>
+            <polygon points="40,10 70,40 40,70 10,40" fill="#FEDF00"/>
+            <circle cx="40" cy="40" r="16" fill="#002776"/>
+            <text x="40" y="44" text-anchor="middle" font-size="7" font-weight="bold" fill="#fff" font-family="Inter,sans-serif">BRASIL</text>
+          </svg>
+        </div>
+      </header>
+
+      <!-- --- Divider --- -->
+      <div class="divider"><span>Complete all fields below</span></div>
+
+      <!-- ===== FORM ===== -->
+      <form id="switchForm" novalidate autocomplete="off">
+
+        <!-- Row 1: Full Name + Date of Birth -->
+        <div class="form-row two-col">
+          <div class="field-group">
+            <label for="fullName">Full Name <span class="req">*</span></label>
+            <input type="text" id="fullName" name="fullName" placeholder="e.g. João Silva" maxlength="80" />
+            <span class="err-msg" id="errFullName"></span>
+          </div>
+          <div class="field-group">
+            <label for="dob">Date of Birth <span class="req">*</span></label>
+            <input type="date" id="dob" name="dob" />
+            <span class="err-msg" id="errDob"></span>
+          </div>
+        </div>
+
+        <!-- Row 2: Previous + New Allegiance -->
+        <div class="form-row two-col">
+          <div class="field-group">
+            <label for="prevAllegiance">Previous Allegiance <span class="req">*</span></label>
+            <select id="prevAllegiance" name="prevAllegiance">
+              <option value="">— Select team —</option>
+              <option value="Brazil">🇧🇷 Brazil</option>
+              <option value="Argentina">🇦🇷 Argentina</option>
+              <option value="Germany">🇩🇪 Germany</option>
+              <option value="France">🇫🇷 France</option>
+              <option value="Spain">🇪🇸 Spain</option>
+              <option value="England">🏴󠁧󠁢󠁥󠁮󠁧󠁿 England</option>
+              <option value="Portugal">🇵🇹 Portugal</option>
+              <option value="Italy">🇮🇹 Italy</option>
+              <option value="Netherlands">🇳🇱 Netherlands</option>
+              <option value="Other">Other</option>
+            </select>
+            <span class="err-msg" id="errPrev"></span>
+          </div>
+          <div class="field-group">
+            <label for="newAllegiance">New Allegiance <span class="req">*</span></label>
+            <select id="newAllegiance" name="newAllegiance">
+              <option value="">— Select team —</option>
+              <option value="Argentina">🇦🇷 Argentina</option>
+              <option value="Brazil" selected>🇧🇷 Brazil</option>
+              <option value="Germany">🇩🇪 Germany</option>
+              <option value="France">🇫🇷 France</option>
+              <option value="Spain">🇪🇸 Spain</option>
+              <option value="England">🏴󠁧󠁢󠁥󠁮󠁧󠁿 England</option>
+              <option value="Portugal">🇵🇹 Portugal</option>
+              <option value="Italy">🇮🇹 Italy</option>
+              <option value="Netherlands">🇳🇱 Netherlands</option>
+              <option value="Other">Other</option>
+            </select>
+            <span class="err-msg" id="errNew"></span>
+          </div>
+        </div>
+
+        <!-- Row 3: Date of Switch -->
+        <div class="form-row">
+          <div class="field-group half">
+            <label for="switchDate">Date of Switch <span class="req">*</span></label>
+            <input type="date" id="switchDate" name="switchDate" />
+            <span class="err-msg" id="errSwitchDate"></span>
+          </div>
+        </div>
+
+        <!-- Row 4: Reason for Switch -->
+        <div class="form-row">
+          <div class="field-group">
+            <label for="reason">Reason For Switch <span class="req">*</span></label>
+            <textarea id="reason" name="reason" rows="4" placeholder="Describe your reason for switching allegiance (min. 20 characters)…" maxlength="1000"></textarea>
+            <span class="char-count" id="reasonCount">0 / 1000</span>
+            <span class="err-msg" id="errReason"></span>
+          </div>
+        </div>
+
+        <!-- Row 5: Signature -->
+        <div class="form-row">
+          <div class="field-group">
+            <label>Signature <span class="req">*</span></label>
+            <div class="sig-wrapper">
+              <canvas id="sigCanvas" width="600" height="120" aria-label="Signature pad"></canvas>
+              <button type="button" class="sig-clear" id="sigClear" aria-label="Clear signature">✕ Clear</button>
+            </div>
+            <span class="err-msg" id="errSig"></span>
+          </div>
+        </div>
+
+        <!-- Row 6: Confirmation checkbox -->
+        <div class="form-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="confirm" name="confirm" />
+            <span class="checkmark"></span>
+            <span class="cb-text">
+              I solemnly declare that I am switching my football allegiance of my own free will,
+              and I fully understand the cultural consequences. <span class="req">*</span>
+            </span>
+          </label>
+          <span class="err-msg" id="errConfirm"></span>
+        </div>
+
+        <!-- Timestamp (hidden, auto-filled) -->
+        <input type="hidden" id="timestamp" name="timestamp" />
+
+        <!-- ===== ACTIONS ===== -->
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="downloadPdf">⬇ Download PDF</button>
+          <button type="submit" class="btn btn-primary" id="submitBtn">
+            <span class="btn-text">Submit Registration</span>
+            <span class="btn-spinner" hidden>⏳</span>
+          </button>
+        </div>
+
+      </form><!-- /form -->
+
+      <!-- ===== SUCCESS OVERLAY ===== -->
+      <div class="success-overlay" id="successOverlay" style="display:none">
+        <div class="success-box">
+          <div class="success-icon">🏆</div>
+          <h2>Registration Complete!</h2>
+          <p>Your allegiance switch has been officially recorded.<br/>
+            Welcome to the <strong>Argentina</strong> fanbase!</p>
+          <p class="success-ts" id="successTs"></p>
+          <button class="btn btn-primary" id="newFormBtn">Submit Another</button>
+        </div>
+      </div>
+
+    </main><!-- /card -->
+
+    <footer class="page-footer">
+      <p>Fan Allegiance Registry &copy; <span id="footerYear"></span> &nbsp;|&nbsp;FIFA World Cup 2026™
+.</p>
+    </footer>
+
+  </div><!-- /page-bg -->
+
+  <script src="script.js"></script>
+</body>
+</html>
